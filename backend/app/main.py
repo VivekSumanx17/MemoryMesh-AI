@@ -5,6 +5,7 @@ from app.core.database import init_db
 from app.api import sources, memories, database
 from app.api.ingest import router as ingest_router
 from app.api import resolution
+from app.api import graph
 
 app = FastAPI(
     title="MemoryMesh AI",
@@ -22,6 +23,7 @@ app.include_router(database.router)
 app.include_router(ingest_router)
 app.include_router(resolution.router)
 app.include_router(temporal.router)
+app.include_router(graph.router)
 
 app.add_middleware(
     CORSMiddleware,
