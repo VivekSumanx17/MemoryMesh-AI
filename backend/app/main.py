@@ -1,0 +1,58 @@
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(
+    title="MemoryMesh AI",
+    description=(
+        "Conflict-Aware Long-Term AI Memory Engine "
+        "with Temporal Reasoning and Knowledge Graphs"
+    ),
+    version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
+
+
+@app.get("/")
+def root():
+    return {
+        "project": "MemoryMesh AI",
+        "version": "1.0.0",
+        "status": "running"
+    }
+
+
+@app.get("/api/health", tags=["System"])
+def health_check():
+    return {
+        "status": "healthy",
+        "service": "MemoryMesh AI Backend"
+    }
+
+
+@app.get("/api/system", tags=["System"])
+def system_info():
+    return {
+        "name": "MemoryMesh AI",
+        "version": "1.0.0",
+        "description": "Intelligent Long-Term Memory Engine",
+        "features": [
+            "Knowledge Extraction",
+            "Semantic Search",
+            "Contradiction Detection",
+            "Conflict Resolution",
+            "Temporal Reasoning",
+            "Confidence Scoring",
+            "Knowledge Graph"
+        ]
+    }
