@@ -1,4 +1,4 @@
-
+from app.api import temporal
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.database import init_db
@@ -21,6 +21,7 @@ app.include_router(memories.router)
 app.include_router(database.router)
 app.include_router(ingest_router)
 app.include_router(resolution.router)
+app.include_router(temporal.router)
 
 app.add_middleware(
     CORSMiddleware,
