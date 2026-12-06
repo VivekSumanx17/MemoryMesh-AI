@@ -1,6 +1,8 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.core.database import init_db
+from app.api import sources, memories, database
 
 app = FastAPI(
     title="MemoryMesh AI",
@@ -10,6 +12,11 @@ app = FastAPI(
     ),
     version="1.0.0"
 )
+init_db()
+
+app.include_router(sources.router)
+app.include_router(memories.router)
+app.include_router(database.router)
 
 app.add_middleware(
     CORSMiddleware,
