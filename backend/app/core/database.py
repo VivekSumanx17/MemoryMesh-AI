@@ -10,16 +10,45 @@ DATABASE_URL = os.getenv(
     "sqlite:///./memorymesh.db"
 )
 
+# Normalize PostgreSQL connection URLs
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://",
+        "postgresql+psycopg://",
+        1
+    )
+
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://",
+        "postgresql+psycopg://",
+        1
+    )
+
+IS_SQLITE = DATABASE_URL.startswith("sqlite")
+
+engine_options = {
+    "pool_pre_ping": True
+}
+
+if IS_SQLITE:
+    engine_options["connect_args"] = {
+        "check_same_thread": False
+    }
+
 engine = create_engine(
     DATABASE_URL,
-    connect_args={"check_same_thread": False}
+    **engine_options
 )
 
-@event.listens_for(engine, "connect")
-def enable_foreign_keys(connection, record):
-    cursor = connection.cursor()
-    cursor.execute("PRAGMA foreign_keys=ON")
-    cursor.close()
+if IS_SQLITE:
+
+    @event.listens_for(engine, "connect")
+    def enable_foreign_keys(connection, record):
+        cursor = connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
+
 
 SessionLocal = sessionmaker(
     autocommit=False,

@@ -8,6 +8,10 @@ from app.api.ingest import router as ingest_router
 from app.api import resolution
 from app.api import graph
 from app.api import assistant
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = FastAPI(
     title="MemoryMesh AI",
@@ -29,12 +33,18 @@ app.include_router(graph.router)
 app.include_router(search.router)
 app.include_router(assistant.router)
 
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173"
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]

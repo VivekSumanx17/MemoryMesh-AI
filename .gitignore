@@ -27,3 +27,17 @@ dist/
 
 # Logs
 *.log
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Test coverage
+.coverage
+htmlcov/
+coverage/
+
+# Operating system files
+.DS_Store
+Thumbs.db
