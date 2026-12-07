@@ -45,3 +45,7 @@ Thumbs.db
 # Local demo database
 backend/memorymesh-demo.db
 backend/memorymesh-demo.db-*
+
+# Guest demo database
+backend/memorymesh-demo.db
+backend/memorymesh-demo.db-*
