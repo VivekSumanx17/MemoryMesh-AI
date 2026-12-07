@@ -27,7 +27,6 @@ app.include_router(resolution.router)
 app.include_router(temporal.router)
 app.include_router(graph.router)
 app.include_router(search.router)
-app.include_router(search.router)
 app.include_router(assistant.router)
 
 app.add_middleware(
