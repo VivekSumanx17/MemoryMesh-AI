@@ -1,3 +1,4 @@
+﻿from app.api import search
 from app.api import temporal
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -24,6 +25,7 @@ app.include_router(ingest_router)
 app.include_router(resolution.router)
 app.include_router(temporal.router)
 app.include_router(graph.router)
+app.include_router(search.router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -70,3 +72,4 @@ def system_info():
             "Knowledge Graph"
         ]
     }
+
