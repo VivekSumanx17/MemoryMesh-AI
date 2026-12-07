@@ -7,6 +7,7 @@ from app.api import sources, memories, database
 from app.api.ingest import router as ingest_router
 from app.api import resolution
 from app.api import graph
+from app.api import assistant
 
 app = FastAPI(
     title="MemoryMesh AI",
@@ -26,6 +27,8 @@ app.include_router(resolution.router)
 app.include_router(temporal.router)
 app.include_router(graph.router)
 app.include_router(search.router)
+app.include_router(search.router)
+app.include_router(assistant.router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -69,7 +72,8 @@ def system_info():
             "Conflict Resolution",
             "Temporal Reasoning",
             "Confidence Scoring",
-            "Knowledge Graph"
+            "Knowledge Graph",
+            "AI Memory Assistant"
         ]
     }
 
