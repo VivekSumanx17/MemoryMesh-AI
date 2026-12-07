@@ -312,9 +312,40 @@ def run_tests():
                 "Invalid Gemini output fallback",
                 response.generated_by == "local"
             )
+        
+                # Test 16: Automatic entity filtering
+
+        response = ask(
+            question=(
+                "What is the Python version "
+                "of Server Alpha?"
+            )
+        )
+
+        check(
+            "Automatic entity and attribute filtering",
+            response.status == "answered"
+            and len(response.citations) == 1
+            and response.citations[0].memory_id == active_id
+        )
+
+        # Test 17: Unknown entity protection
+
+        response = ask(
+            question=(
+                "What is the Python version "
+                "of Server A?"
+            )
+        )
+
+        check(
+            "Unknown entity does not return unrelated memories",
+            response.status == "insufficient_knowledge"
+            and response.memories_used == 0
+        )
 
         print("\n" + "=" * 50)
-        print(f"PHASE 8: {passed}/15 TESTS PASSED")
+        print(f"PHASE 8: {passed}/17 TESTS PASSED")
         print("=" * 50)
 
     finally:

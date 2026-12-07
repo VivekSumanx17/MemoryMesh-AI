@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 
 from app.schemas.assistant import (
     AssistantCitation,
@@ -107,16 +108,71 @@ Required JSON structure:
 Input data:
 """ + json.dumps(payload, ensure_ascii=False)
 
+def extract_question_filters(request):
+
+    entity = request.entity
+    attribute = request.attribute
+
+    question = request.question.strip().rstrip("?.!")
+
+    # Extract entity from questions such as:
+    # What is the Python version of Server A?
+
+    pattern = (
+        r"^(?:what\s+(?:is|was)\s+)?"
+        r"(?:the\s+)?"
+        r"([\w\s]+?)\s+of\s+(.+)$"
+    )
+
+    match = re.match(
+        pattern,
+        question,
+        flags=re.IGNORECASE
+    )
+
+    if match:
+
+        detected_attribute = (
+            match.group(1)
+            .strip()
+            .lower()
+            .replace(" ", "_")
+        )
+
+        detected_entity = match.group(2).strip()
+
+        supported_attributes = {
+            "python_version",
+            "redis_version",
+            "database_version",
+            "java_version",
+            "node_version",
+            "os_version",
+            "status",
+            "version"
+        }
+
+        if detected_attribute in supported_attributes:
+
+            if not entity:
+                entity = detected_entity
+
+            if not attribute:
+                attribute = detected_attribute
+
+    return entity, attribute
 
 def ask_assistant(db, request):
 
     warnings = []
 
+    entity, attribute = extract_question_filters(request)
+
     search_request = SearchRequest(
         query=request.question,
         mode=request.mode,
-        entity=request.entity,
-        attribute=request.attribute,
+        entity=entity,
+        attribute=attribute,
         context=request.context,
         as_of=request.as_of,
         include_history=request.include_history,
@@ -281,3 +337,4 @@ def ask_assistant(db, request):
         citations=selected_citations,
         warnings=warnings
     )
+    
