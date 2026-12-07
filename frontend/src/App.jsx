@@ -1,6 +1,13 @@
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense, useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
+
 import Layout from "./components/Layout";
+import Login from "./pages/Login";
+import { clearAccessPassword } from "./api/client";
 import "./App.css";
 
 const Dashboard = lazy(() => import("./pages/Dashboard"));
@@ -14,11 +21,35 @@ const Search = lazy(() => import("./pages/Search"));
 const Assistant = lazy(() => import("./pages/Assistant"));
 
 export default function App() {
+  const [authenticated, setAuthenticated] = useState(false);
+
+  function logout() {
+    clearAccessPassword();
+    setAuthenticated(false);
+  }
+
+  if (!authenticated) {
+    return (
+      <Login onLogin={() => setAuthenticated(true)} />
+    );
+  }
+
   return (
     <BrowserRouter>
-      <Suspense fallback={
-        <div className="notice">Loading MemoryMesh AI...</div>
-      }>
+      <button
+        className="mm-logout-button"
+        onClick={logout}
+      >
+        Logout
+      </button>
+
+      <Suspense
+        fallback={
+          <div className="notice">
+            Loading MemoryMesh AI...
+          </div>
+        }
+      >
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Dashboard />} />

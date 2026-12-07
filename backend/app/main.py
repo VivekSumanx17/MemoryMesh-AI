@@ -10,6 +10,7 @@ from app.api import graph
 from app.api import assistant
 import os
 from dotenv import load_dotenv
+from app.core.security import AccessProtectionMiddleware
 
 load_dotenv()
 
@@ -41,6 +42,8 @@ allowed_origins = [
     ).split(",")
     if origin.strip()
 ]
+
+app.add_middleware(AccessProtectionMiddleware)
 
 app.add_middleware(
     CORSMiddleware,
