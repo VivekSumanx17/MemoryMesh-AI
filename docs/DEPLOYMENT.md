@@ -1,6 +1,6 @@
 ﻿# Deployment Guide
 
-## Proposed Infrastructure
+## Deployed Infrastructure
 
 - GitHub: Source control
 - Render: Backend hosting
@@ -14,6 +14,7 @@ GEMINI_API_KEY
 GEMINI_MODEL
 GEMINI_FALLBACK_MODELS
 CORS_ORIGINS
+APP_ACCESS_PASSWORD
 
 ## Frontend Environment Variables
 
@@ -39,4 +40,3 @@ Output directory: dist
 - Configure HTTPS.
 - Perform live integration tests.
 
-Public deployment remains pending.
