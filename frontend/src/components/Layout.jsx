@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
-import api from "../api/client";
+import api, { isDemoMode } from "../api/client";
 
 export default function Layout() {
   const [connected, setConnected] = useState(null);
@@ -17,7 +17,11 @@ export default function Layout() {
       <Sidebar />
       <main className="workspace">
         <header className="topbar">
-          <span>Memory Intelligence Workspace</span>
+          <span>
+            {isDemoMode()
+              ? "Public Demo Workspace | Guest Mode"
+              : "Memory Intelligence Workspace"}
+          </span>
           <span className={connected ? "online" : "offline"}>
             {connected === null
               ? "Connecting..."

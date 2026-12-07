@@ -117,3 +117,41 @@
   border-radius: 8px;
   cursor: pointer;
 }
+
+.mm-demo-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 24px 0 8px;
+}
+
+.mm-demo-divider::before,
+.mm-demo-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #334155;
+}
+
+.mm-login-card .mm-demo-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #059669;
+    margin-top: 12px;
+}
+
+.mm-login-card .mm-demo-button:hover {
+    background: #047857;
+}
+
+.mm-demo-description {
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 12px;
+}
