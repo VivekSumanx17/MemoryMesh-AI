@@ -1,9 +1,8 @@
 ﻿import { useState } from "react";
 import api from "../api/client";
-import {
-  Heading, Feedback, useRequest,
-  MemoryTable, asList
-} from "../components/UI";
+import { Heading, Feedback, MemoryTable } from "../components/UI";
+import { useRequest } from "../hooks/useRequest";
+import { asList } from "../utils/asList";
 
 export default function Search() {
   const req = useRequest();

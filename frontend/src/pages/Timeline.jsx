@@ -1,19 +1,24 @@
 ﻿import { useEffect, useState } from "react";
 import api from "../api/client";
-import {
-  Heading, Feedback, useRequest, Status, asList
-} from "../components/UI";
+import { Heading, Feedback, Status } from "../components/UI";
+import { useRequest } from "../hooks/useRequest";
+import { asList } from "../utils/asList";
 
 export default function Timeline() {
   const req = useRequest();
   const entities = useRequest();
+  const { run: loadEntities } = entities;
   const [entity, setEntity] = useState("");
   const [attribute, setAttribute] = useState("");
   const [date, setDate] = useState("");
 
   useEffect(() => {
-    entities.run(() => api.get("/temporal/entities"));
-  }, []);
+    const timer = setTimeout(() => {
+      loadEntities(() => api.get("/temporal/entities"));
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [loadEntities]);
 
   function load(historical) {
     const params = {

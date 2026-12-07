@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿
 
 export function Heading({ title, subtitle }) {
   return (
@@ -9,36 +9,7 @@ export function Heading({ title, subtitle }) {
   );
 }
 
-export function useRequest() {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [data, setData] = useState(null);
 
-  async function run(request) {
-    setLoading(true);
-    setError("");
-
-    try {
-      const response = await request();
-      setData(response.data);
-      return response.data;
-    } catch (err) {
-      const detail = err.response?.data?.detail;
-      setError(
-        typeof detail === "string"
-          ? detail
-          : detail
-          ? JSON.stringify(detail)
-          : err.message
-      );
-      return null;
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return { loading, error, data, run };
-}
 
 export function Feedback({ request }) {
   return (
@@ -53,19 +24,7 @@ export function Feedback({ request }) {
   );
 }
 
-export function asList(data) {
-  if (Array.isArray(data)) return data;
 
-  for (const key of [
-    "memories", "results", "sources", "conflicts",
-    "logs", "items", "entities", "decisions",
-    "quarantined", "records"
-  ]) {
-    if (Array.isArray(data?.[key])) return data[key];
-  }
-
-  return [];
-}
 
 export function Status({ value }) {
   return (

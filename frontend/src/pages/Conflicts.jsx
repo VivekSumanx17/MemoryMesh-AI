@@ -1,11 +1,11 @@
 ﻿import { useEffect, useState } from "react";
 import api from "../api/client";
-import {
-  Heading, Feedback, useRequest, Result
-} from "../components/UI";
+import { Heading, Feedback, Result } from "../components/UI";
+import { useRequest } from "../hooks/useRequest";
 
 export default function Conflicts() {
   const req = useRequest();
+  const { run } = req;
   const action = useRequest();
   const [tab, setTab] = useState("conflicts");
 
@@ -16,7 +16,15 @@ export default function Conflicts() {
     }));
   }
 
-  useEffect(() => { load("conflicts"); }, []);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      run(() => api.get("/resolution/conflicts", {
+        params: { limit: 50 }
+      }));
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [run]);
 
   async function resolve(preview) {
     const result = await action.run(() =>

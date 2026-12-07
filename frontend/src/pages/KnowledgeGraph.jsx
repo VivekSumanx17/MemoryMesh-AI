@@ -1,12 +1,12 @@
 ﻿import { useEffect, useState, useMemo } from "react";
 import ForceGraph2D from "react-force-graph-2d";
 import api from "../api/client";
-import {
-  Heading, Feedback, useRequest, Result
-} from "../components/UI";
+import { Heading, Feedback, Result } from "../components/UI";
+import { useRequest } from "../hooks/useRequest";
 
 export default function KnowledgeGraph() {
   const req = useRequest();
+  const { run } = req;
   const [entity, setEntity] = useState("");
   const [history, setHistory] = useState(false);
   const [selected, setSelected] = useState(null);
@@ -22,7 +22,15 @@ export default function KnowledgeGraph() {
     ));
   }
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      run(() => api.get("/graph", {
+        params: { include_history: false }
+      }));
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [run]);
 
   const graph = useMemo(() => {
     const data = req.data?.graph || req.data || {};

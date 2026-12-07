@@ -1,8 +1,7 @@
 ﻿import { useState } from "react";
 import api from "../api/client";
-import {
-  Heading, Feedback, useRequest, Result
-} from "../components/UI";
+import { Heading, Feedback, Result } from "../components/UI";
+import { useRequest } from "../hooks/useRequest";
 
 export default function Assistant() {
   const req = useRequest();

@@ -1,19 +1,18 @@
-﻿import { useEffect, useState } from "react";
+﻿import { useEffect, useState, useCallback } from "react";
 import {
   BarChart, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, ResponsiveContainer
 } from "recharts";
 import api from "../api/client";
-import {
-  Heading, MemoryTable, asList
-} from "../components/UI";
+import { Heading, MemoryTable } from "../components/UI";
+import { asList } from "../utils/asList";
 
 export default function Dashboard() {
   const [stats, setStats] = useState(null);
   const [memories, setMemories] = useState([]);
   const [error, setError] = useState("");
 
-  async function load() {
+  const load = useCallback(async () => {
     setError("");
     try {
       const [s, m] = await Promise.all([
@@ -25,9 +24,15 @@ export default function Dashboard() {
     } catch (err) {
       setError(err.message);
     }
-  }
+  }, []);
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      load();
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [load]);
 
   const keys = [
     "total", "active", "historical", "pending",

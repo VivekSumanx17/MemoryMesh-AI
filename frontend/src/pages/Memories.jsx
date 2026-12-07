@@ -1,12 +1,12 @@
 ﻿import { useEffect, useState } from "react";
 import api from "../api/client";
-import {
-  Heading, MemoryTable, Feedback,
-  useRequest, asList
-} from "../components/UI";
+import { Heading, MemoryTable, Feedback } from "../components/UI";
+import { useRequest } from "../hooks/useRequest";
+import { asList } from "../utils/asList";
 
 export default function Memories() {
   const req = useRequest();
+  const { run } = req;
   const [status, setStatus] = useState("all");
   const [query, setQuery] = useState("");
 
@@ -14,7 +14,13 @@ export default function Memories() {
     req.run(() => api.get("/memories"));
   }
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      run(() => api.get("/memories"));
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [run]);
 
   const records = asList(req.data).filter(m =>
     (status === "all" || m.status === status) &&

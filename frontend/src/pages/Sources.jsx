@@ -1,11 +1,12 @@
 ﻿import { useEffect, useState } from "react";
 import api from "../api/client";
-import {
-  Heading, Feedback, useRequest, asList
-} from "../components/UI";
+import { Heading, Feedback } from "../components/UI";
+import { useRequest } from "../hooks/useRequest";
+import { asList } from "../utils/asList";
 
 export default function Sources() {
   const req = useRequest();
+  const { run } = req;
   const save = useRequest();
   const [name, setName] = useState("");
   const [type, setType] = useState("system");
@@ -15,7 +16,13 @@ export default function Sources() {
     req.run(() => api.get("/sources"));
   }
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      run(() => api.get("/sources"));
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [run]);
 
   async function submit(e) {
     e.preventDefault();

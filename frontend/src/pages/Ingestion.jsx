@@ -1,19 +1,24 @@
 ﻿import { useEffect, useState } from "react";
 import api from "../api/client";
-import {
-  Heading, Feedback, useRequest, Result, asList
-} from "../components/UI";
+import { Heading, Feedback, Result } from "../components/UI";
+import { useRequest } from "../hooks/useRequest";
+import { asList } from "../utils/asList";
 
 export default function Ingestion() {
   const sources = useRequest();
+  const { run: loadSources } = sources;
   const req = useRequest();
   const [source, setSource] = useState("");
   const [text, setText] = useState("");
   const [observed, setObserved] = useState("");
 
   useEffect(() => {
-    sources.run(() => api.get("/sources"));
-  }, []);
+    const timer = setTimeout(() => {
+      loadSources(() => api.get("/sources"));
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [loadSources]);
 
   function submit(preview) {
     if (!source || !text.trim()) return;
