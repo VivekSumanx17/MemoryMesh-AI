@@ -2,14 +2,39 @@
 
 ## Live Demo
 
-- Live Application: https://memory-mesh-ai.vercel.app
-- GitHub Repository: https://github.com/VivekSumanx17/MemoryMesh-AI
+Experience MemoryMesh AI directly without creating an account or entering a password.
 
-The application is deployed on Vercel and Render,
-with Neon PostgreSQL providing persistent cloud storage.
+**Live Application:** https://memory-mesh-ai.vercel.app/
 
-The application is protected by password-based access.
-Contact the project owner for demonstration access.
+### How to Access
+
+1. Open the live application.
+2. Click **Try Live Demo**.
+3. Explore the MemoryMesh AI dashboard and its features.
+
+### Available Demo Features
+
+- AI-powered knowledge extraction using Gemini
+- Intelligent conflict detection and resolution
+- Temporal reasoning and historical memory retrieval
+- Interactive knowledge graph
+- Semantic search
+- AI assistant with evidence-based answers and citations
+- Confidence scoring and source management
+
+### Demo Security
+
+- Passwordless guest access
+- Separate demo backend and database
+- Password-protected owner workspace
+- Request rate limiting
+- No access to private owner records
+
+The public demo uses a shared, temporary database. Please use synthetic data only.
+
+### Validation
+
+All 15 live demonstration functionality tests passed successfully.
 
 ### Conflict-Aware Long-Term AI Memory Engine
 
