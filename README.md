@@ -1,5 +1,16 @@
 # MemoryMesh AI
 
+## Live Demo
+
+- Live Application: https://memory-mesh-ai.vercel.app
+- GitHub Repository: https://github.com/VivekSumanx17/MemoryMesh-AI
+
+The application is deployed on Vercel and Render,
+with Neon PostgreSQL providing persistent cloud storage.
+
+The application is protected by password-based access.
+Contact the project owner for demonstration access.
+
 ### Conflict-Aware Long-Term AI Memory Engine
 
 MemoryMesh AI is an intelligent memory management system designed to extract, store, validate, resolve, and retrieve knowledge while maintaining its historical context and reliability.
@@ -35,21 +46,41 @@ Users can retrieve both the current Python version and the version used at an ea
 
 ```mermaid
 flowchart TD
-    A[React Dashboard] --> B[FastAPI REST API]
-    B --> C[Knowledge Extraction]
-    C --> D[Conflict Detection]
-    D --> E[Decision Engine]
-    E --> F[(Memory Database)]
-    F --> G[Temporal Reasoning]
-    F --> H[Knowledge Graph]
-    F --> I[Hybrid Search]
-    I --> J[AI Memory Assistant]
-    C --> K[Google Gemini]
-    J --> K
-    J --> A
+    A[User] --> B[Vercel - React Frontend]
+    B --> C[Authentication Layer]
+    C --> D[Render - FastAPI Backend]
+    D --> E[Knowledge Extraction]
+    E --> F[Gemini AI]
+    E --> G[Conflict Detection]
+    G --> H[Decision Engine]
+    H --> I[(Neon PostgreSQL)]
+    I --> J[Temporal Reasoning]
+    I --> K[Knowledge Graph]
+    I --> L[Hybrid Search]
+    L --> M[AI Memory Assistant]
+    M --> F
+    M --> B
 ```
 
+
 ## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript |
+| Backend | Python 3.13, FastAPI, Uvicorn |
+| Cloud Database | Neon PostgreSQL |
+| Local Database | SQLite |
+| ORM | SQLAlchemy |
+| AI Engine | Google Gemini |
+| Graph Processing | NetworkX |
+| Visualization | React Force Graph, Recharts |
+| API Communication | Axios, REST API |
+| Authentication | Bearer Token Access Protection |
+| Containerization | Docker |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
+| Version Control | Git, GitHub |
 
 | Layer | Technologies |
 |---|---|
@@ -202,7 +233,20 @@ cd backend
 Get-ChildItem tests -Filter "test_*.py" | ForEach-Object {
     python -m ("tests." + $_.BaseName)
 }
+
 ```
+### Additional Validation
+
+| Test Category | Result |
+|---|---|
+| Core Backend Tests | 80/80 Passed |
+| Backend Security Tests | 9/9 Passed |
+| Frontend Authentication Tests | 7/7 Passed |
+| Cloud Database API Tests | 7/7 Passed |
+| ESLint Validation | Passed |
+| Production Build | Passed |
+| PostgreSQL Connectivity | Passed |
+| Automatic AI Model Fallback | Passed |
 
 ## Real-World Applications
 
@@ -216,21 +260,50 @@ Get-ChildItem tests -Filter "test_*.py" | ForEach-Object {
 
 ## Security
 
+- Backend password-based access protection.
+- Bearer token authorization for protected API endpoints.
+- Unauthorized requests are rejected with HTTP 401.
 - API credentials are stored in environment variables.
-- Sensitive environment files and local databases are excluded from Git.
-- Configurable CORS origins are supported.
-- Unreliable memories are isolated from trusted knowledge retrieval.
-- AI assistant responses are validated against retrieved memory citations.
+- Sensitive files and local databases are excluded from Git.
+- Configurable CORS restrictions.
+- HTTPS communication between frontend and backend.
+- Unreliable memories are isolated from trusted knowledge.
+- AI-generated citations are validated against retrieved memories.
 
-The current application is intended for local development and controlled demonstrations. Authentication and access controls must be configured before public deployment.
+The application currently uses shared-password authentication
+for controlled demonstrations. Multi-user authentication,
+role-based access control and rate limiting are planned
+future improvements.
 
 ## Deployment Status
 
-- Backend Docker configuration prepared.
-- Frontend Vercel configuration prepared.
-- PostgreSQL driver and connection configuration prepared.
-- Local SQLite integration verified.
-- Live PostgreSQL integration and public deployment remain pending.
+- [x] Backend implementation
+- [x] Frontend implementation
+- [x] Conflict detection and resolution
+- [x] Temporal reasoning
+- [x] Knowledge graph
+- [x] Hybrid search
+- [x] AI memory assistant
+- [x] Authentication
+- [x] Regression testing
+- [x] GitHub repository
+- [x] Neon PostgreSQL integration
+- [x] Render backend deployment
+- [x] Vercel frontend deployment
+
+## Project Status
+
+All 11 development phases have been completed.
+
+MemoryMesh AI is deployed as a functional cloud-based
+demonstration of a conflict-aware long-term AI memory engine.
+
+The system supports knowledge extraction, contradiction
+detection, intelligent conflict resolution, historical memory
+preservation, semantic retrieval and evidence-backed AI responses.
+
+Enterprise-level security, multi-user isolation and advanced
+production monitoring remain future improvements.
 
 ## Future Improvements
 
@@ -241,6 +314,3 @@ The current application is intended for local development and controlled demonst
 - Advanced source reliability evaluation.
 - Production monitoring and rate limiting.
 
-## Project Status
-
-Core implementation and local regression testing completed successfully. Cloud deployment preparation is in progress.
