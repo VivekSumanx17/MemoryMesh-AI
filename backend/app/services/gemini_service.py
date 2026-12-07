@@ -80,10 +80,21 @@ class GeminiService:
             except errors.APIError as exc:
                 last_error = exc
 
+                error_message = str(
+                    getattr(exc, "message", "Unknown error")
+                )
+
+                if self.api_key:
+                    error_message = error_message.replace(
+                        self.api_key,
+                        "[REDACTED]"
+                    )
+
                 logger.warning(
-                    "Gemini model %s failed with code %s",
+                    "Gemini model %s failed | Code: %s | Detail: %s",
                     model,
-                    exc.code
+                    exc.code,
+                    error_message
                 )
 
                 if exc.code not in (
